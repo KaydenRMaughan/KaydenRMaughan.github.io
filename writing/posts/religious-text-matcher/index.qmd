@@ -1,0 +1,95 @@
+---
+title: "When keywords beat embeddings: matching text to scripture"
+description: "I tested BM25, two sentence-embedding models and a hybrid on 2,000 held-out queries. Keyword search won, and the reason was in the labels."
+date: 2026-11-06
+categories: [NLP and Knowledge Systems]
+draft: true
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+<!-- TODO before publishing: add an app screenshot (images/app.png) under "The tool",
+     confirm the repo link works once the repo is public, set draft: false. -->
+
+## The question
+
+Paste in a paragraph from a talk, a passage, or a question, and get back the scripture most related to it. That's the tool. I built a first version earlier as a private prototype: it embedded each document with a sentence-transformer model and ranked by cosine similarity. It looked like it worked.
+
+When I came back to it, I wanted to know *how well* it worked and against what. So I made evaluation the center of the project rather than the demo, and I went in expecting the usual result: embeddings beat keyword search. They didn't.
+
+## How I measured it
+
+The search runs over the King James Bible and the Book of Mormon (37,706 verses, both public domain). For ground truth I used the [OpenBible.info cross-references](https://www.openbible.info/labs/cross-references/) (CC BY): about 345,000 crowd-voted links between Bible verses.
+
+- **Task.** Given a verse, rank every other verse. A result counts as relevant if the cross-references link it with at least 5 votes. I reran everything at 3 and 10 votes to make sure the conclusions didn't hinge on the cutoff.
+- **Splits.** Two separate samples of 2,000 query verses. Every tuning choice (BM25's k₁ and b, and whether to stem) was made on the dev sample. The test sample was run once at the end.
+- **Metrics.** nDCG@10 as the primary measure, plus capped Recall@10 and MRR. Every comparison has a 95% paired-bootstrap interval over queries.
+- **Unlabeled results.** The Book of Mormon has no OpenBible labels, so its verses are removed from each ranked list before scoring rather than counted as misses.
+
+The baseline was BM25, with a tokenizer that knows KJV verb endings (`loveth` → `love`). An off-the-shelf stemmer leaves those untouched, and an unstemmed baseline would have been a straw man.
+
+## What happened
+
+| Model | nDCG@10 | Recall@10 (capped) | MRR@10 |
+|---|---|---|---|
+| BM25, stemmed | 0.215 | 0.233 | 0.354 |
+| MiniLM (`all-MiniLM-L6-v2`) | 0.163 | 0.177 | 0.282 |
+| mpnet (`all-mpnet-base-v2`) | 0.170 | 0.181 | 0.296 |
+| **Hybrid: BM25 + mpnet** | **0.226** | **0.250** | **0.364** |
+
+: Test split, 2,000 queries, relevance = at least 5 votes.
+
+Both embedding models trailed BM25 on every metric at every vote cutoff, and none of those intervals came close to zero. Combining BM25 and mpnet with reciprocal rank fusion did beat BM25, by +0.011 nDCG@10 (95% CI +0.004 to +0.019). That gain is real and held at all three cutoffs, but it's small.
+
+## Why keywords won
+
+The answer was in the labels. 47% of linked verse pairs share a rare word, compared with 4% of random pairs. These cross-references descend from a 19th-century concordance-style reference work, so they reward shared vocabulary. On top of that, the embedding models were trained on modern English, not Jacobean prose.
+
+On the links that share no rare word, mpnet's recall is 2.3 times BM25's. That sounds like a win for embeddings, but every model is close to zero on those links. The fair reading is that on this benchmark, meaning-based search adds signal *on top of* keywords. It doesn't replace them.
+
+The general lesson is one I'd apply to any retrieval project: before you compare models, look at how the labels were made. A benchmark built from shared wording will favor the method that matches on shared wording.
+
+## The bug the evaluation found
+
+My original version embedded each talk whole. The median talk runs about 1,700 words, and the model reads 256 tokens, roughly the first 200 words. Everything after that was silently dropped. No error, no warning, and results that still looked plausible.
+
+To measure what that cost, I added a second public task: match a verse to the right Bible *chapter* (median 627 words, still well past the token limit). Then I compared embedding the chapter whole against splitting it into passages and scoring each chapter by its best passage.
+
+| Model | Truncated | Chunked | Difference [95% CI] |
+|---|---|---|---|
+| MiniLM | 0.102 | 0.155 | +0.054 [+0.045, +0.063] |
+| mpnet | 0.122 | 0.160 | +0.038 [+0.029, +0.047] |
+
+: nDCG@10, chapter task, at least 5 votes.
+
+Chunking won clearly for both models, and I saw the same direction on a private replication with the talks themselves. That corpus can't be redistributed, so those numbers stay private.
+
+For balance: BM25 led on chapters too (0.264), and here the equal-weight hybrid scored slightly *below* BM25 alone (−0.014). Fusing a strong ranker with a much weaker one can cost you. I didn't tune the fusion weights, to avoid fitting to a reported test set. The app uses the hybrid because verse search is its main use.
+
+## A preference the labels can't judge
+
+Many Book of Mormon chapters quote Isaiah or the Sermon on the Mount nearly word for word. When a query matches both, I wanted the Book of Mormon parallel to come first: Mosiah 14:3 ahead of Isaiah 53:3. I sized a small score boost on 445 aligned parallel verse pairs. It flips near-ties and moves the Book of Mormon share of a typical top 10 from about 11% to 12.6%.
+
+On my private dev set, any boost slightly lowered the score, so the data didn't ask for it. I kept it as a stated design preference, and I describe it that way in the README rather than dressing it up as an improvement. It never reorders Bible verses among themselves, so the Bible results above are unaffected.
+
+## The tool
+
+The Streamlit app searches by wording, by meaning or by both, explains what each method does, and has a view that compares all four methods side by side for the same query. It runs locally, and any collection in a simple JSON format can be loaded through a local config file.
+
+## Limitations
+
+- The labels favor shared wording, so they understate what embeddings add for paraphrased or modern-language queries. A sensible match the cross-references don't list counts as a miss.
+- Scores are ranking signals, not probabilities or measures of doctrinal relevance.
+- The embedding models are general-purpose and weren't fine-tuned on scripture.
+- It's a study aid with no doctrinal authority.
+
+## What I'd do next
+
+The obvious next step is a set of labels that isn't built on shared vocabulary: modern-language queries matched to verses by people, which would give embeddings a fair test. After that, fine-tuning an embedding model on KJV text, and tuning fusion weights on dev data for the long-document task.
+
+## Links
+
+- Repository, with full method notes and a dated decision log: [github.com/KaydenRMaughan/religious-text-matcher](https://github.com/KaydenRMaughan/religious-text-matcher)
+- Data: King James Version and Book of Mormon (Project Gutenberg, public domain); [OpenBible.info cross-references](https://www.openbible.info/labs/cross-references/) (CC BY)
