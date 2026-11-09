@@ -1,7 +1,10 @@
 ---
 title: "Projects"
 listing:
-  contents: "*/index.qmd"
+  contents:
+    - "*/index.qmd"
+    # Small (S-tier) projects: the Writing post is the project page
+    - "../writing/posts/religious-text-matcher/index.qmd"
   type: grid
   sort: "date desc"
   categories: false  # turn on once there are several projects to filter

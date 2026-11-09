@@ -14,8 +14,10 @@ website:
     left:
       - href: index.qmd
         text: Home
-      # Projects and Writing are hidden until the first project ships (staying
-      # unlinked in the nav avoids an empty tab); files remain in place.
+      - href: projects/index.qmd
+        text: Projects
+      - href: writing/index.qmd
+        text: Writing
       - href: about.qmd
         text: About
       - href: resume.qmd

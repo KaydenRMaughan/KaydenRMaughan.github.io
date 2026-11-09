@@ -7,4 +7,4 @@ listing:
   categories: false  # turn on once there are several posts to filter
 ---
 
-Technical notes and write-ups. The first posts are in progress.
+Technical notes and project write-ups.

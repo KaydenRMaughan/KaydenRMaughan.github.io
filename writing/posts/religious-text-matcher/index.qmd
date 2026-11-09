@@ -3,15 +3,12 @@ title: "The benchmark said keywords. Using the tool said meaning."
 description: "I tested BM25, two sentence-embedding models and a hybrid for matching text to scripture. Keyword search won the benchmark, but the benchmark measured wording, and the goal was meaning."
 date: 2026-11-06
 categories: [NLP and Knowledge Systems]
-draft: true
+image: images/app.png
 format:
   html:
     toc: true
     toc-depth: 2
 ---
-
-<!-- TODO before publishing: add an app screenshot (images/app.png) under "The tool",
-     confirm the repo link works once the repo is public, set draft: false. -->
 
 ## The question
 
@@ -83,6 +80,8 @@ Many Book of Mormon chapters quote Isaiah or the Sermon on the Mount nearly word
 On my private dev set, any boost slightly lowered the score, so the data didn't ask for it. I kept it as a stated design preference, and I describe it that way in the README rather than dressing it up as an improvement. It never reorders Bible verses among themselves, so the Bible results above are unaffected.
 
 ## The tool
+
+![The compare-all view for a line from *Harry Potter*. Keyword search (right) ranks 1 Nephi 17:34 first because it shares the word *choice*.](images/app.png)
 
 The Streamlit app searches by meaning, by wording or by both, explains what each method does, and has a view that compares all four methods side by side for the same query. It defaults to the hybrid, which uses both signals and scored best on the benchmark; keyword-only search is the last option. It runs locally, and any collection in a simple JSON format can be loaded through a local config file.
 
