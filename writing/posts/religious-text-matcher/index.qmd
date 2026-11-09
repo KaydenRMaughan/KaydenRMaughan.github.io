@@ -1,6 +1,6 @@
 ---
-title: "When keywords beat embeddings: matching text to scripture"
-description: "I tested BM25, two sentence-embedding models and a hybrid on 2,000 held-out queries. Keyword search won, and the reason was in the labels."
+title: "The benchmark said keywords. Using the tool said meaning."
+description: "I tested BM25, two sentence-embedding models and a hybrid for matching text to scripture. Keyword search won the benchmark, but the benchmark measured wording, and the goal was meaning."
 date: 2026-11-06
 categories: [NLP and Knowledge Systems]
 draft: true
@@ -17,7 +17,9 @@ format:
 
 Paste in a paragraph from a talk, a passage, or a question, and get back the scripture most related to it. That's the tool. I built a first version earlier as a private prototype: it embedded each document with a sentence-transformer model and ranked by cosine similarity. It looked like it worked.
 
-When I came back to it, I wanted to know *how well* it worked and against what. So I made evaluation the center of the project rather than the demo, and I went in expecting the usual result: embeddings beat keyword search. They didn't.
+When I came back to it, I wanted to know *how well* it worked and against what. So I made evaluation the center of the project rather than the demo.
+
+The goal was always meaning: find the verse that says the same thing, even in different words. The catch is that the only large set of human judgments I could use measures something closer to shared wording. That gap turned out to be the main story.
 
 ## How I measured it
 
@@ -43,13 +45,19 @@ The baseline was BM25, with a tokenizer that knows KJV verb endings (`loveth` â†
 
 Both embedding models trailed BM25 on every metric at every vote cutoff, and none of those intervals came close to zero. Combining BM25 and mpnet with reciprocal rank fusion did beat BM25, by +0.011 nDCG@10 (95% CI +0.004 to +0.019). That gain is real and held at all three cutoffs, but it's small.
 
-## Why keywords won
+## Why keywords won the benchmark
 
 The answer was in the labels. 47% of linked verse pairs share a rare word, compared with 4% of random pairs. These cross-references descend from a 19th-century concordance-style reference work, so they reward shared vocabulary. On top of that, the embedding models were trained on modern English, not Jacobean prose.
 
 On the links that share no rare word, mpnet's recall is 2.3 times BM25's. That sounds like a win for embeddings, but every model is close to zero on those links. The fair reading is that on this benchmark, meaning-based search adds signal *on top of* keywords. It doesn't replace them.
 
-The general lesson is one I'd apply to any retrieval project: before you compare models, look at how the labels were made. A benchmark built from shared wording will favor the method that matches on shared wording.
+## What using it showed
+
+Then I used the tool. For the text I actually bring to it, especially questions in modern words, the meaning-based methods gave the more useful answers. Keyword search kept surfacing verses that shared a word but not the idea.
+
+That's my own observation, not a measured result. I don't have a labeled set for meaning-level relevance, and I say so in the README. But it points the same way as the one slice of the benchmark that comes closest to testing meaning, the links with no shared rare word.
+
+The lesson is one I'd apply to any retrieval project: before you compare models, check what the labels reward. A benchmark built on shared wording will favor the method that matches on wording, and it can steer you away from the method that serves the real goal.
 
 ## The bug the evaluation found
 
@@ -76,7 +84,7 @@ On my private dev set, any boost slightly lowered the score, so the data didn't 
 
 ## The tool
 
-The Streamlit app searches by wording, by meaning or by both, explains what each method does, and has a view that compares all four methods side by side for the same query. It runs locally, and any collection in a simple JSON format can be loaded through a local config file.
+The Streamlit app searches by meaning, by wording or by both, explains what each method does, and has a view that compares all four methods side by side for the same query. It defaults to the hybrid, which uses both signals and scored best on the benchmark; keyword-only search is the last option. It runs locally, and any collection in a simple JSON format can be loaded through a local config file.
 
 ## Limitations
 
