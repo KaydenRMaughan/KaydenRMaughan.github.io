@@ -11,7 +11,7 @@ title-block-style: none
     <div class="hero-copy">
       <p class="hero-eyebrow">Kayden R. Maughan · Data science leader</p>
       <h1 class="hero-title">I lead healthcare data science: <span class="accent">finding what's driving outcomes and forecasting what's ahead.</span></h1>
-      <p class="hero-lede">Biostatistician by training, data science leader by trade. I manage a data science team at Providence and start every project with the decision it should inform. Most of my work is in healthcare, and the methods travel.</p>
+      <p class="hero-lede">I manage a four-person data science team at Providence, a 50+ hospital system. I came up through biostatistics and healthcare strategy, so I start with the decision a leader has to make and work back to the data. Most of my work is in healthcare; the methods aren't.</p>
       <div class="hero-cta">
         <a class="btn btn-primary btn-lg" href="resume.html">View resume</a>
         <a class="btn btn-outline-primary btn-lg" href="https://www.linkedin.com/in/kayden-maughan/">LinkedIn</a>
@@ -26,19 +26,19 @@ title-block-style: none
 </section>
 
 <section class="value">
-  <h2>What that looks like in practice</h2>
+  <h2>Recent work</h2>
   <div class="value-grid">
     <div class="value-card">
-      <h3>Forecasts planners trust</h3>
-      <p>Forecasting for financial, operational, and utilization planning, built to hold up in production.</p>
+      <h3>Forecasts that set the plan</h3>
+      <p>90-day forecasts for about 30 financial, operational, and utilization metrics that system planning runs on.</p>
     </div>
     <div class="value-card">
-      <h3>Drivers, not correlations</h3>
-      <p>Causal methods that separate what moves an outcome from what merely moves with it.</p>
+      <h3>What actually moved the number</h3>
+      <p>A causal inference platform that ranks what drives length of stay, treatment response, and scheduling, and checks whether an initiative worked.</p>
     </div>
     <div class="value-card">
-      <h3>Teams that do their best work</h3>
-      <p>Hiring, coaching, and ways of working that let data scientists work at the top of their license.</p>
+      <h3>A team people can reach</h3>
+      <p>After a listening tour with 30 leaders, I rebuilt intake, peer review, and capacity planning so the team works on the decisions that matter most.</p>
     </div>
   </div>
 </section>
