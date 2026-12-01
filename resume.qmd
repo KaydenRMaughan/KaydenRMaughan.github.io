@@ -31,7 +31,7 @@ Kennewick, WA · [kaydenrmaughan.github.io](https://kaydenrmaughan.github.io) ·
 
 ## Summary
 
-Healthcare data science leader who enables teams and executives to act with confidence, turning rigorous problem solving into actionable insight. Eight years of diagnostic, predictive and prescriptive work that reveals what's driving outcomes, what's coming and what to do about it, often by adapting methods from other industries. Leads a four-person team at a 50+ hospital, 1,000+ clinic system and is shaping a function where data scientists work at the top of their license.
+Healthcare data science leader with eight years of causal inference, forecasting and predictive modeling, often borrowing methods from other industries. Leads a four-person team at a 50+ hospital, 1,000+ clinic system, answering what's driving outcomes, what's coming and what leaders should do about it. Rebuilt how the team takes in and prioritizes work so it reaches the organization's highest-stakes decisions.
 
 ## Areas of expertise
 

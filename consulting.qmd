@@ -1,26 +1,26 @@
 ---
 title: "Consulting"
-description: "Exploring part-time analytics work with organizations that have data but no dedicated analyst — a conversation, not a pitch."
+description: "Exploring part-time analytics work with organizations that have data but no analyst. Conversations first, no pitch."
 ---
 
-I'm exploring part-time data science and analytics work outside my full-time role, and I'm doing that by having conversations first, not by selling a package.
+I'm exploring part-time data science work outside my full-time role. I'm starting with conversations, not a package to sell.
 
 ## Who I want to talk to
 
-Organizations, in any industry, that have data — in spreadsheets, an ERP, a CRM, or wherever it lives — but no dedicated data analyst or data scientist to make sense of it. That's the situation I know best, from the outside now and the inside for years: working out which decisions actually matter, what the data can and can't say, and building the first useful analysis, automation, or tool.
+Organizations in any industry that have data (in spreadsheets, an ERP, a CRM, or wherever it lives) but no analyst or data scientist to work with it. My day job is helping leaders work out which decisions matter, what the data can and can't answer, and what analysis or tool would help first.
 
-## What I bring
+## What I can help with
 
-- **Decision-focused analytics.** Statistics and machine learning applied to a real decision, not analysis for its own sake: descriptive, diagnostic, predictive, and prescriptive work, in that order of maturity.
-- **Automation over repetition.** Replacing manual, spreadsheet-driven reporting with scripted, reproducible analysis in Python, R, or SQL.
-- **Interactive tools, not static reports.** Dashboards and small applications (Streamlit, R Shiny) that let people explore a question instead of reading a slide.
-- **Judgment on the method.** Knowing when a simple baseline is enough and when causal inference, forecasting, or a more advanced model earns its complexity.
+- **Answering a specific question.** Statistics and machine learning aimed at a decision someone has to make, not a report for its own sake.
+- **Replacing manual reporting.** Turning the spreadsheet report someone rebuilds every month into a script that runs on its own, in Python, R, or SQL.
+- **Small tools people use.** Dashboards and small apps (Streamlit, R Shiny) where people can explore a question themselves instead of reading a slide.
+- **Choosing the method.** Knowing when a simple baseline is enough and when forecasting, causal inference, or a more complex model is worth the extra effort.
 
-I've applied this in healthcare — forecasting, causal inference, decision support — and I publish projects outside healthcare as they're finished, so the work here isn't tied to one industry.
+Most of my experience is in healthcare: forecasting, causal inference, and decision support. I'm publishing projects outside healthcare as I finish them; the first is [Religious Text Matcher](writing/posts/religious-text-matcher/index.qmd).
 
 ## Where things stand
 
-I'm not taking paid engagements yet. I'm validating whether part-time consulting is a good fit for me and a good fit for the organizations I'd want to work with, before I build anything to sell. If you're open to a 20-minute conversation about how your organization uses data today, I'd genuinely value it — no pitch, no follow-up sales email.
+I'm not taking paid work yet. First I want to learn whether part-time consulting suits me and the organizations I'd work with. If you'd be open to a 20-minute conversation about how your organization uses data today, I'd like to hear from you. I won't pitch you or follow up with a sales email.
 
 ## Get in touch
 
